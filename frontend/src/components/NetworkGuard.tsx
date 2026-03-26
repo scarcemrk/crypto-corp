@@ -17,7 +17,7 @@ type NetworkGuardProps = {
  children: ReactNode;
 };
 
-const EXPECTED_CHAIN_ID = 31337;
+const EXPECTED_CHAIN_ID = 80002;
 const EXPECTED_CHAIN_ID_HEX = "0x7a69";
 
 function getEthereumProvider(): EthereumProvider | undefined {
@@ -125,7 +125,7 @@ export default function NetworkGuard({ children }: NetworkGuardProps) {
      Wrong Network
     </h1>
     <p style={{ color: "#4b5565", marginBottom: "18px" }}>
-     Please switch to Anvil Local (Chain ID: 31337)
+     Please switch to Polygon Amoy (Chain ID: 80002)
     </p>
     <button
      type="button"
