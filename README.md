@@ -4,11 +4,29 @@
 ![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb)
+[![Vercel](https://img.shields.io/badge/Frontend-Vercel-000000?logo=vercel)](https://crypto-corp.vercel.app)
+[![Render](https://img.shields.io/badge/Backend-Render-46E3B7?logo=render)](https://crypto-corp.onrender.com)
+[![Network](https://img.shields.io/badge/Network-Polygon%20Amoy-8247E5?logo=polygon)](https://amoy.polygonscan.com)
+[![Uptime Robot status](https://img.shields.io/uptimerobot/status/m802644808-4a9ee0e7c4638465ac3de58c?label=API&up_message=online&down_message=offline)](https://stats.uptimerobot.com/LoBQ6WJfl3)
 
 ## 1. Project Overview
 CryptoCorp is a full-stack Web3 application that combines ERC20 token vesting, ERC721 membership NFTs, and wallet-based authentication.
 The project is split into a Foundry contracts package, an Express + MongoDB backend, and a Next.js frontend.
 Signup creates an on-chain vesting schedule and NFT membership record, while the dashboard supports vesting analytics and token claim flows.
+
+## Live Demo
+| Service | URL |
+|---|---|
+| Frontend | https://crypto-corp.vercel.app |
+| Backend API | https://crypto-corp.onrender.com/api |
+| Network | Polygon Amoy Testnet (Chain ID: 80002) |
+
+## Deployed Contracts (Polygon Amoy Testnet)
+| Contract | Address | Explorer |
+|---|---|---|
+| OrganizationToken (CCT) | 0xDBCDC1f2Fc5143995976E65A832024160CB783BD | [View](https://amoy.polygonscan.com/address/0xDBCDC1f2Fc5143995976E65A832024160CB783BD) |
+| OrganizationNFT | 0x0e2dcf40F946332c9D79E888aF248d99000D7Bbb | [View](https://amoy.polygonscan.com/address/0x0e2dcf40F946332c9D79E888aF248d99000D7Bbb) |
+| VestingContract | 0xE4e3DA755ce93fb4135bC027fd19E76FDDF1E36D | [View](https://amoy.polygonscan.com/address/0xE4e3DA755ce93fb4135bC027fd19E76FDDF1E36D) |
 
 ## 2. Architecture Diagram
 ```text
@@ -268,6 +286,14 @@ curl http://localhost:5000/api/analytics/total-vested
 5. UI tracks transaction state: submitting -> pending -> confirmed/failed.
 6. On success, vesting status and balances refresh.
 
+## Design Decisions
+- Backend handles NFT mint + vesting schedule - keeps admin key server-side only
+- Vesting supports multiple schedules per address - extensible for future use
+- claim() aggregates all unlocked schedules in one tx - gas efficient
+- IPFS used for NFT metadata only - sensitive user data (email) stays in MongoDB
+- Frontend reads vesting state directly from chain - not from MongoDB - ensures accuracy
+- Block timestamp used for unlock check - not real clock - works with time-warped testnets
+
 ## 12. Security Considerations
 - Rate limiting on signup: `5 requests / 15 minutes / IP`.
 - `PRIVATE_KEY` is loaded from environment variables only (never hardcoded).
@@ -309,6 +335,14 @@ CryptoCorp/
         ├── hooks/
         └── lib/
 ```
+
+## Future Improvements
+- Pagination for vesting schedules table
+- Retry mechanism for failed blockchain transactions
+- Email notifications on vesting unlock
+- Multi-token vesting support
+- Admin dashboard for managing schedules
+- Gasless meta-transactions for claim
 
 ## Troubleshooting
 | Issue | Fix |
