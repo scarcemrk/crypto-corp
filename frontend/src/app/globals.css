@@ -1,0 +1,34 @@
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --text: #0b1320;
+  --muted: #4b5565;
+  --line: #dbe2ea;
+  --brand: #0f62fe;
+  --brand-strong: #0043ce;
+  --danger: #d92d20;
+  --success: #067647;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
